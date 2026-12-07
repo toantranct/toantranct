@@ -172,7 +172,7 @@ ${ty.defs}
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="15.5" fill="none" stroke="${t.border}"/>
 <path d="${corners}" fill="none" stroke="${t.muted}" stroke-opacity=".55"/>
 ${radar(t)}
-<g class="in">${lucide('map-pin', X0 - 1, 43, 13, t.accent, 1.5)}${mono(c.coords, X0 + 18, 54, 11, `fill="${t.accent}"`, 0.1)}</g>
+<g class="in">${lucide('map-pin', X0 - 1, 43, 13, t.accent, 1.5)}${mono(c.location, X0 + 18, 54, 11, `fill="${t.accent}"`, 0.1)}</g>
 <text class="in" style="animation-delay:.08s" x="${X0 - 2}" y="114" font-family="${SANS}" font-size="56" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${esc(
     c.name,
   )}<tspan fill="${t.accent}">.</tspan></text>

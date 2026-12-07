@@ -119,7 +119,7 @@ function render(t) {
 <g fill="none" stroke="${t.accent}"><use href="#tm" stroke-opacity="${t.contourMinor}"/><use href="#tj" stroke-opacity="${t.contourMajor}" stroke-width="1.3"/></g>
 <rect width="${W}" height="${H}" fill="url(#fade)"/>
 ${radar(t)}
-${lucide('map-pin', X0 - 1, 41, 13, t.accent, 1.5)}${mono(c.coords, X0 + 18, 52, 11, `fill="${t.accent}"`, 0.1)}
+${lucide('map-pin', X0 - 1, 41, 13, t.accent, 1.5)}${mono(c.location, X0 + 18, 52, 11, `fill="${t.accent}"`, 0.1)}
 <text x="${X0 - 2}" y="105" font-family="${SANS}" font-size="55" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${esc(c.name)}<tspan fill="${t.accent}">.</tspan></text>
 ${mono('>', X0, 134, size, `fill="${t.muted}"`)}${mono(role, tx, 134, size, `fill="${t.accent}" font-weight="600"`)}
 <rect x="${num(tx + [...role].length * cw + 3)}" y="${num(134 - size * 0.86)}" width="2.2" height="${num(size * 1.08)}" rx="1" fill="${t.accent}"/>
