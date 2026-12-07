@@ -45,8 +45,7 @@
 ### 📊 GitHub stats
 
 <p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=toantranct&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&theme=github_dark" alt="GitHub stats"/>
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=toantranct&layout=compact&langs_count=8&hide_border=true&theme=github_dark" alt="Top languages"/>
+  <img src="https://streak-stats.demolab.com?user=toantranct&theme=github-dark-blue&hide_border=true" alt="GitHub streak"/>
 </p>
 
 ---
