@@ -17,7 +17,7 @@ GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs --preview
 | Figure | Source | Refreshed |
 | --- | --- | --- |
 | Overlay downloads, releases, stars | GitHub API, public | Daily, by the workflow |
-| Players online | `datviet.app` public status endpoint | Daily, by the workflow |
+| Peak players online | Fixed figure in `data/content.json` | By hand |
 | Contribution skyline, language mix, repository count | GitHub API, includes private work | Only when the build runs with your own token |
 | Visitors, requests, data served | Cloudflare dashboard for the `datviet.app` zone | By hand, in `data/content.json` |
 

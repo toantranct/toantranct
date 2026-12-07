@@ -133,10 +133,11 @@ export function renderHero(t, c, d) {
     [compact(downloads), 'OVERLAY DOWNLOADS'],
     [compact(c.datviet.traffic.visitors, false), 'VISITORS / 30 DAYS'],
     [compact(c.datviet.traffic.requests, false), 'REQUESTS / 30 DAYS'],
+    [String(c.datviet.peakPlayers.online), 'PEAK PLAYERS ONLINE'],
   ]
     .map(([value, label], i) => {
-      const x = X0 + i * 172;
-      return `${i ? `<path d="M${x - 18} 233V269" stroke="${t.border}"/>` : ''}<text x="${x}" y="251" font-family="${SANS}" font-size="20" font-weight="700" fill="${
+      const x = X0 + i * 140;
+      return `${i ? `<path d="M${x - 16} 233V269" stroke="${t.border}"/>` : ''}<text x="${x}" y="251" font-family="${SANS}" font-size="20" font-weight="700" fill="${
         t.text
       }">${esc(value)}</text>${mono(label, x, 267, 9.5, `fill="${t.muted}"`, 0.08)}`;
     })

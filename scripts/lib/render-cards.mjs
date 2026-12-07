@@ -166,12 +166,14 @@ export function renderDatvietCard(t, c, d) {
       value,
     )}</text>${mono(label, x, 142, 9.5, `fill="${t.muted}"`, 0.08)}`;
 
-  const players = d.players
-    ? `<circle class="pulse" cx="${RX + 5}" cy="175.5" r="4" fill="none" stroke="${t.accent}" stroke-width="1.2"/><circle cx="${
+  // A fixed record figure from data/content.json, not a live reading.
+  const pk = o.peakPlayers;
+  const players = pk
+    ? `<circle class="pulse" cx="${RX + 5}" cy="175.5" r="4" fill="none" stroke="${t.warm}" stroke-width="1.2"/><circle cx="${
         RX + 5
-      }" cy="175.5" r="4" fill="${t.accent}"/><text x="${RX + 19}" y="180" font-family="${SANS}" font-size="13.5" fill="${t.text2}"><tspan font-weight="700" fill="${
+      }" cy="175.5" r="4" fill="${t.warm}"/><text x="${RX + 19}" y="180" font-family="${SANS}" font-size="13.5" fill="${t.text2}"><tspan font-weight="700" fill="${
         t.text
-      }">${d.players.online}</tspan> / ${d.players.slots} players online</text>`
+      }">${pk.online} / ${pk.slots}</tspan> players online at peak</text>`
     : '';
 
   const body = `${wideLeft(t, o, site + live.svg)}
@@ -188,7 +190,7 @@ ${mono(`CLOUDFLARE · ${tr.period}`, RX, 208, 9, `fill="${t.muted}"`, 0.06)}`;
     `${o.title} (${o.site}): ${o.description} ${compact(tr.visitors, false)} unique visitors and ${compact(
       tr.requests,
       false,
-    )} requests in 30 days.`,
+    )} requests in 30 days.${pk ? ` Peak of ${pk.online} of ${pk.slots} players online.` : ''}`,
     { body, phase: 3.3 },
   );
 }

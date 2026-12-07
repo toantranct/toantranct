@@ -22,7 +22,7 @@
 
 <p>
   <a href="https://github.com/toantranct/theisle-overlay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-overlay-dark.svg"><img src="assets/card-overlay-light.svg" width="100%" alt="TheIsle Overlay: map overlay for The Isle: Evrima, built with Rust, Tauri and Svelte. Over 487,000 downloads."></picture></a>
-  <a href="https://datviet.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-datviet-dark.svg"><img src="assets/card-datviet-light.svg" width="100%" alt="Đất Việt (datviet.app): the platform behind a Vietnamese The Isle: Evrima community. 98K unique visitors and 408M requests in 30 days."></picture></a>
+  <a href="https://datviet.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-datviet-dark.svg"><img src="assets/card-datviet-light.svg" width="100%" alt="Đất Việt (datviet.app): the platform behind a Vietnamese The Isle: Evrima community. 98K unique visitors and 408M requests in 30 days, with a peak of 550 of 550 players online."></picture></a>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-memora-dark.svg"><img src="assets/card-memora-light.svg" width="49.4%" alt="Memora 3D: sticker scrapbook for iOS that turns real objects into die-cut stickers and live 3D models."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-renoe-dark.svg"><img src="assets/card-renoe-light.svg" width="49.4%" alt="Renoe: AI interior design for iOS."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-minhoi-dark.svg"><img src="assets/card-minhoi-light.svg" width="49.4%" alt="Mình Ơi: a couple's diary for iOS, Android and the web."></picture>

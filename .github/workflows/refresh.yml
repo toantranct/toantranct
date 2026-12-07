@@ -2,7 +2,7 @@ name: Refresh profile
 
 on:
   schedule:
-    # 20:30 in Vietnam, when the game server is at its busiest.
+    # Once a day, 20:30 in Vietnam.
     - cron: "30 13 * * *"
   workflow_dispatch:
   push:

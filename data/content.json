@@ -32,7 +32,7 @@
     "site": "datviet.app",
     "icon": "server",
     "description": "The platform behind a Vietnamese The Isle: Evrima community: a launcher, a player portal with live server status, garage and skin studio, and the server tooling that keeps it all running.",
-    "descriptionVi": "Nền tảng cho cộng đồng The Isle: Evrima Việt Nam: launcher, cổng người chơi và hạ tầng máy chủ.",
+    "descriptionVi": "Launcher, cổng người chơi và hạ tầng máy chủ cho cộng đồng Evrima Việt Nam.",
     "chips": [
       { "label": "Rust", "si": "rust" },
       { "label": "Svelte", "si": "svelte" },
@@ -40,7 +40,7 @@
       { "label": "Lua", "si": "lua" },
       { "label": "Workers", "si": "cloudflareworkers" }
     ],
-    "statusApi": "https://datviet.app/v1/community/servers",
+    "peakPlayers": { "online": 550, "slots": 550 },
     "traffic": {
       "note": "Read from the Cloudflare dashboard for the datviet.app zone. Update by hand, or wire up an API token.",
       "period": "NOV 7 – DEC 7, 2026",

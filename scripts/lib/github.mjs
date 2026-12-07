@@ -90,18 +90,6 @@ async function fetchReleases(token, repo) {
   return out.sort((a, b) => a[1].localeCompare(b[1]));
 }
 
-/** Players online right now, from the community site's own public status endpoint. */
-async function fetchPlayers(url) {
-  const res = await fetch(url, { headers: { 'user-agent': 'profile-readme-build' } });
-  if (!res.ok) throw new Error(`status ${res.status}`);
-  const live = (await res.json()).servers.filter((s) => s.state === 'online');
-  if (!live.length) throw new Error('no server online');
-  return {
-    online: live.reduce((s, x) => s + (x.playersOnline ?? 0), 0),
-    slots: live.reduce((s, x) => s + (x.maxPlayers ?? 0), 0),
-  };
-}
-
 const serialize = (snap) =>
   `{\n${Object.entries(snap)
     .map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
@@ -141,12 +129,7 @@ export async function loadData({ token, content, snapshotPath, log = console.log
     releases: await fetchReleases(token, repo),
   };
 
-  try {
-    snap.players = await fetchPlayers(content.datviet.statusApi);
-  } catch (err) {
-    log(`Player count not refreshed (${err.message}).`);
-    snap.players = prev?.players ?? null;
-  }
+  delete snap.players; // left over from an earlier version that polled the game server
 
   fs.writeFileSync(snapshotPath, serialize(snap));
   return snap;
