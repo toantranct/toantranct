@@ -1,0 +1,153 @@
+{
+  "login": "toantranct",
+  "name": "Quoc Toan",
+  "email": "toantranct1@gmail.com",
+  "blog": "https://toantranct.github.io",
+  "coords": "VIETNAM · 14.06°N 108.28°E",
+  "tagline": "I build desktop game tools, iOS apps and web products, end to end.",
+  "taglineVi": "Mình làm tool cho game, app iOS và sản phẩm web, từ ý tưởng đến lúc phát hành.",
+  "typing": [
+    "Full-stack & indie developer",
+    "Rust + Tauri desktop tools",
+    "Swift & SwiftUI iOS apps",
+    "TypeScript on Cloudflare's edge",
+    "Xin chào từ Việt Nam!"
+  ],
+  "overlay": {
+    "repo": "toantranct/theisle-overlay",
+    "title": "TheIsle Overlay",
+    "icon": "map",
+    "description": "Map overlay for The Isle: Evrima. A click-through minimap, a full map with 12 POI layers, live dino stats, a 3D skin editor and proximity voice chat.",
+    "descriptionVi": "Bản đồ overlay cho The Isle: Evrima. Song ngữ Việt/Anh, cài một lần, tự cập nhật.",
+    "chips": [
+      { "label": "Rust", "si": "rust" },
+      { "label": "Tauri", "si": "tauri" },
+      { "label": "Svelte", "si": "svelte" },
+      { "label": "TypeScript", "si": "typescript" },
+      { "label": "Three.js", "si": "threedotjs" }
+    ]
+  },
+  "datviet": {
+    "title": "Đất Việt",
+    "site": "datviet.app",
+    "icon": "server",
+    "description": "The platform behind a Vietnamese The Isle: Evrima community: a launcher, a player portal with live server status, garage and skin studio, and the server tooling that keeps it all running.",
+    "descriptionVi": "Nền tảng cho cộng đồng The Isle: Evrima Việt Nam: launcher, cổng người chơi và hạ tầng máy chủ.",
+    "chips": [
+      { "label": "Rust", "si": "rust" },
+      { "label": "Svelte", "si": "svelte" },
+      { "label": "C++", "si": "cplusplus" },
+      { "label": "Lua", "si": "lua" },
+      { "label": "Workers", "si": "cloudflareworkers" }
+    ],
+    "statusApi": "https://datviet.app/v1/community/servers",
+    "traffic": {
+      "note": "Read from the Cloudflare dashboard for the datviet.app zone. Update by hand, or wire up an API token.",
+      "period": "NOV 7 – DEC 7, 2026",
+      "visitors": 98060,
+      "requests": 408210000,
+      "served": "17 TB"
+    }
+  },
+  "projects": [
+    {
+      "id": "memora",
+      "title": "Memora 3D",
+      "icon": "sticker",
+      "description": "Sticker scrapbook for iOS. Capture real objects with the camera, turn them into die-cut stickers and view them as live 3D models.",
+      "chips": [
+        { "label": "SwiftUI", "si": "swift" },
+        { "label": "RealityKit" },
+        { "label": "Vision" },
+        { "label": "Supabase", "si": "supabase" }
+      ]
+    },
+    {
+      "id": "renoe",
+      "title": "Renoe",
+      "icon": "sofa",
+      "description": "AI interior design for iOS. Photograph a room, pick a direction and see it redesigned while it stays your room.",
+      "chips": [
+        { "label": "SwiftUI", "si": "swift" },
+        { "label": "Node.js", "si": "nodedotjs" },
+        { "label": "fal.ai" }
+      ]
+    },
+    {
+      "id": "minhoi",
+      "title": "Mình Ơi",
+      "icon": "heart",
+      "description": "A couple's diary for iOS, Android and the web, built from a single TypeScript codebase.",
+      "chips": [
+        { "label": "React", "si": "react" },
+        { "label": "Capacitor", "si": "capacitor" },
+        { "label": "Cloudflare", "si": "cloudflare" }
+      ]
+    },
+    {
+      "id": "hodota",
+      "title": "HÒ DÔ TA!",
+      "icon": "mountain",
+      "description": "Multiplayer 3D browser experience about the supply lines of Điện Biên Phủ, 1954. No account needed: open the link and play.",
+      "chips": [
+        { "label": "Three.js", "si": "threedotjs" },
+        { "label": "Preact", "si": "preact" },
+        { "label": "Durable Objects", "si": "cloudflareworkers" }
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "label": "DESKTOP",
+      "icon": "monitor",
+      "items": [
+        { "name": "Rust", "si": "rust" },
+        { "name": "Tauri", "si": "tauri" },
+        { "name": "Svelte", "si": "svelte" },
+        { "name": "Vite", "si": "vite" },
+        { "name": "C# / .NET", "si": "dotnet" }
+      ]
+    },
+    {
+      "label": "MOBILE",
+      "icon": "smartphone",
+      "items": [
+        { "name": "Swift", "si": "swift" },
+        { "name": "SwiftUI · RealityKit" },
+        { "name": "React", "si": "react" },
+        { "name": "Capacitor", "si": "capacitor" },
+        { "name": "Supabase", "si": "supabase" }
+      ]
+    },
+    {
+      "label": "WEB & EDGE",
+      "icon": "globe",
+      "items": [
+        { "name": "TypeScript", "si": "typescript" },
+        { "name": "Cloudflare Workers", "si": "cloudflareworkers" },
+        { "name": "Three.js", "si": "threedotjs" },
+        { "name": "Tailwind CSS", "si": "tailwindcss" },
+        { "name": "Node.js", "si": "nodedotjs" }
+      ]
+    },
+    {
+      "label": "GAME SERVERS",
+      "icon": "gamepad-2",
+      "items": [
+        { "name": "C++", "si": "cplusplus" },
+        { "name": "Lua · UE4SS", "si": "lua" },
+        { "name": "Unreal Engine", "si": "unrealengine" },
+        { "name": "WireGuard", "si": "wireguard" },
+        { "name": "Python", "si": "python" }
+      ]
+    }
+  ],
+  "languages": {
+    "top": 8,
+    "hide": ["HTML", "CSS", "C", "PHP", "Jupyter Notebook", "PowerShell", "Shell", "Batchfile", "Hack", "PLpgSQL", "CMake"]
+  },
+  "footer": {
+    "line": "Open to collaboration on game tools, apps and web products.",
+    "lineVi": "Sẵn sàng hợp tác, cứ nhắn mình nhé!"
+  }
+}

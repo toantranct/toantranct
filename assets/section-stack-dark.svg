@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="44" viewBox="0 0 880 44" role="img" aria-label="Tech stack">
+<title>Tech stack</title>
+<text x="2" y="29.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="12" textLength="14.4" lengthAdjust="spacing" fill="#34d399" font-weight="600">02</text>
+<text x="36" y="30" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="-.2" fill="#e6edf3">Tech stack</text>
+<path d="M155.5 24H800.9" stroke="#243343"/>
+<path d="M155.5 24h22" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+<path d="M800.9 20v8" stroke="#243343"/>
+<text x="878" y="28" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-style="italic" fill="#6f8294">Công nghệ</text>
+</svg>

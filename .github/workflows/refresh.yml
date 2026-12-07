@@ -1,0 +1,52 @@
+name: Refresh profile
+
+on:
+  schedule:
+    # 20:30 in Vietnam, when the game server is at its busiest.
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "data/content.json"
+      - "data/icons.json"
+      - ".github/workflows/refresh.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Render artwork
+        run: node scripts/build.mjs
+        env:
+          # The default token only sees public data, so private repositories and
+          # private contributions stay as cached in data/snapshot.json. Add a
+          # read-only PROFILE_TOKEN secret to refresh those as well.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data/snapshot.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile artwork"
+          git push

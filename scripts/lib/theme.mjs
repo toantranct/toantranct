@@ -1,0 +1,46 @@
+// Design tokens. Every asset is rendered once per theme and the README picks
+// the right one with <picture> + prefers-color-scheme.
+
+export const THEMES = {
+  dark: {
+    id: 'dark',
+    surface: '#0e151e',
+    surfaceTop: '#121b27',
+    raised: '#172230',
+    border: '#243343',
+    text: '#e6edf3',
+    text2: '#a6b5c4',
+    muted: '#6f8294',
+    accent: '#34d399',
+    warm: '#fbbf24',
+    heroA: '#0a141b',
+    heroB: '#0a211d',
+    radar: '#061210',
+    radarOpacity: 0.62,
+    contourMinor: 0.15,
+    contourMajor: 0.3,
+    // contribution levels: empty tile, then quartiles 1-4
+    empty: '#17222e',
+    greens: ['#0f5c46', '#11906b', '#26c391', '#7df0c6'],
+  },
+  light: {
+    id: 'light',
+    surface: '#ffffff',
+    surfaceTop: '#fbfdfc',
+    raised: '#f2f6f5',
+    border: '#d3dde0',
+    text: '#111c2b',
+    text2: '#46566a',
+    muted: '#7a8896',
+    accent: '#059669',
+    warm: '#d97706',
+    heroA: '#f6fbf9',
+    heroB: '#e3f3ec',
+    radar: '#ffffff',
+    radarOpacity: 0.72,
+    contourMinor: 0.2,
+    contourMajor: 0.38,
+    empty: '#e4ecea',
+    greens: ['#a5e4cd', '#5fcfa9', '#1fae82', '#0a7d5c'],
+  },
+};

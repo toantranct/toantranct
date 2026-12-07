@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="30" viewBox="0 0 216 30" role="img" aria-label="TheIsle Overlay releases">
+<title>TheIsle Overlay releases</title>
+<rect x=".5" y=".5" width="215" height="29" rx="14.5" fill="#f2f6f5" stroke="#d3dde0"/>
+<g transform="translate(13 8) scale(0.583)" fill="none" stroke="#059669" stroke-width="2.74" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></g>
+<text x="35" y="19" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" textLength="165.6" lengthAdjust="spacing" fill="#46566a">TheIsle Overlay releases</text>
+</svg>
