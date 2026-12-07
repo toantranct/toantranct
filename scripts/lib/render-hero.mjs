@@ -1,7 +1,8 @@
 // Hero banner: a topographic map with a sweeping minimap radar, echoing the
 // map overlay that is the flagship project. Text types itself in pure SMIL.
 
-import { SANS, MONO, esc, num, mono, contours, lucide, compact } from './util.mjs';
+import { SANS, MONO, esc, num, mono, contours, lucide } from './util.mjs';
+import { headlineStats, statGroups } from './stats.mjs';
 
 const W = 880, H = 300, X0 = 46;
 const CX = 722, CY = 150, R = 100;
@@ -128,20 +129,9 @@ export function renderHero(t, c, d) {
   const topo = contours({ w: W, h: H, cell: 11, levels: 9, seed: 23, bumps: 7 });
   const ty = typing(c.typing, X0 + 2 * 17 * 0.6, 154, 17, t);
 
-  const downloads = d.overlay.releases.reduce((s, r) => s + r[2], 0);
-  const stats = [
-    [compact(downloads), 'OVERLAY DOWNLOADS'],
-    [compact(c.datviet.traffic.visitors, false), 'VISITORS / 30 DAYS'],
-    [compact(c.datviet.traffic.requests, false), 'REQUESTS / 30 DAYS'],
-    [String(c.datviet.peakPlayers.online), 'PEAK PLAYERS ONLINE'],
-  ]
-    .map(([value, label], i) => {
-      const x = X0 + i * 140;
-      return `${i ? `<path d="M${x - 16} 233V269" stroke="${t.border}"/>` : ''}<text x="${x}" y="251" font-family="${SANS}" font-size="20" font-weight="700" fill="${
-        t.text
-      }">${esc(value)}</text>${mono(label, x, 267, 9.5, `fill="${t.muted}"`, 0.08)}`;
-    })
-    .join('');
+  const row = statGroups(t, headlineStats(c, d), X0, 224);
+  if (row.end > CX - R - 24) throw new Error(`Hero stats end at ${Math.round(row.end)}px and run into the radar.`);
+  const stats = row.svg;
 
   const corner = (x, y, sx, sy) => `M${x} ${y + 9 * sy}V${y}H${x + 9 * sx}`;
   const corners = corner(13, 13, 1, 1) + corner(W - 13, 13, -1, 1) + corner(13, H - 13, 1, -1) + corner(W - 13, H - 13, -1, -1);

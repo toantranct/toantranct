@@ -17,7 +17,8 @@ GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs --preview
 | Figure | Source | Refreshed |
 | --- | --- | --- |
 | Overlay downloads, releases, stars | GitHub API, public | Daily, by the workflow |
-| Peak players online | Fixed figure in `data/content.json` | By hand |
+| Overlay installs and peak daily users | The overlay's own analytics database, fixed in `data/content.json` | By hand |
+| Game server peak (550 of 550 players) | Fixed figure in `data/content.json` | By hand |
 | Contribution skyline, language mix, repository count | GitHub API, includes private work | Only when the build runs with your own token |
 | Visitors, requests, data served | Cloudflare dashboard for the `datviet.app` zone | By hand, in `data/content.json` |
 
@@ -35,6 +36,8 @@ Turning on **Private contributions** in the profile's contribution settings also
 - `lib/render-*.mjs`: one module per kind of graphic
 - `lib/util.mjs`: text metrics, colour helpers, and the contour-line generator behind the map motif
 - `vendor-icons.mjs`: re-downloads the icons into `data/icons.json`
+- `lib/stats.mjs`: the headline figures, grouped by product so one product's number is not read as another's
+- `cover.mjs`: the same artwork as a static Facebook cover (`node scripts/cover.mjs <output-dir>`), laid out for both the desktop and the phone crop
 
 ## Credits
 

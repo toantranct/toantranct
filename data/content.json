@@ -19,6 +19,13 @@
     "icon": "map",
     "description": "Map overlay for The Isle: Evrima. A click-through minimap, a full map with 12 POI layers, live dino stats, a 3D skin editor and proximity voice chat.",
     "descriptionVi": "Bản đồ overlay cho The Isle: Evrima. Song ngữ Việt/Anh, cài một lần, tự cập nhật.",
+    "usage": {
+      "note": "Read from the overlay's own analytics database on 2026-12-07. Update by hand.",
+      "installs": 35002,
+      "monthlyUsers": 7933,
+      "peakDailyUsers": 3197,
+      "peakDay": "2026-09-22"
+    },
     "chips": [
       { "label": "Rust", "si": "rust" },
       { "label": "Tauri", "si": "tauri" },

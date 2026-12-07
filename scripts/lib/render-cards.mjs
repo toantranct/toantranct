@@ -104,6 +104,12 @@ const bigStat = (t, value, label) =>
     value,
   )}</text>${mono(label, RX, 86, 10.5, `fill="${t.muted}"`, 0.08)}`;
 
+/** Secondary figure in the right column of a wide card. */
+const smallStat = (t, value, label, x) =>
+  `<text x="${x}" y="126" font-family="${SANS}" font-size="21" font-weight="700" letter-spacing="-.3" fill="${t.text}">${esc(
+    value,
+  )}</text>${mono(label, x, 142, 9.5, `fill="${t.muted}"`, 0.08)}`;
+
 const monthYear = (iso) =>
   new Date(iso).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
 
@@ -116,7 +122,7 @@ export function renderOverlayCard(t, c, d) {
   // one ships, so its count lands at the next release date.
   const t0 = Date.parse(rel[0][1]), tLast = Date.parse(rel.at(-1)[1]);
   const tEnd = tLast + Math.max(1, tLast - t0) * 0.05;
-  const x0 = RX, x1 = REND, yTop = 106, yBot = 196;
+  const x0 = RX, x1 = REND, yTop = 154, yBot = 196;
   const X = (ts) => x0 + ((ts - t0) / (tEnd - t0)) * (x1 - x0);
   const Y = (v) => yBot - (v / total) * (yBot - yTop);
   let cum = 0;
@@ -137,8 +143,16 @@ export function renderOverlayCard(t, c, d) {
     ? `${lucide('star', sx + 1, 58.5, 11, t.warm, 1.5)}${mono(String(d.overlay.stars), sx + 16, 68, 11, `fill="${t.warm}"`)}`
     : '';
 
+  // Fixed figures from the overlay's own analytics (data/content.json).
+  const use = o.usage;
+  const usage = use
+    ? smallStat(t, compact(use.installs, false), 'INSTALLS', RX) +
+      smallStat(t, use.peakDailyUsers.toLocaleString('en-US'), 'PEAK DAILY USERS', RX + 104)
+    : '';
+
   const body = `${wideLeft(t, o, slug + pub.svg + stars)}
 ${bigStat(t, compact(total), `DOWNLOADS · ${rel.length} RELEASES`)}
+${usage}
 <path class="fade" d="${line}L${num(ex)} ${yBot}L${x0} ${yBot}Z" fill="url(#area)"/>
 <path d="M${x0} ${yBot}H${x1}" stroke="${t.border}"/>
 <path class="draw" pathLength="1" d="${line}" fill="none" stroke="${t.accent}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -147,7 +161,10 @@ ${bigStat(t, compact(total), `DOWNLOADS · ${rel.length} RELEASES`)}
 ${mono(monthYear(rel[0][1]), x0, 212, 9, `fill="${t.muted}"`, 0.08)}
 ${mono(monthYear(rel.at(-1)[1]), x1, 212, 9, `fill="${t.muted}" text-anchor="end"`, 0.08)}`;
 
-  return shell(t, WW, WH, `${o.title}: ${o.description} ${compact(total)} downloads across ${rel.length} releases.`, {
+  const usageLabel = use
+    ? ` ${use.installs.toLocaleString('en-US')} installs, ${use.peakDailyUsers.toLocaleString('en-US')} daily users at peak.`
+    : '';
+  return shell(t, WW, WH, `${o.title}: ${o.description} ${compact(total)} downloads across ${rel.length} releases.${usageLabel}`, {
     body,
     defs: `<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.accent}" stop-opacity=".34"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient>`,
   });
@@ -161,24 +178,20 @@ export function renderDatvietCard(t, c, d) {
   sx += monoW(o.site, 11) + 10;
   const live = pill(t, 'LIVE', sx, 56.5, t.accent);
 
-  const small = (value, label, x) =>
-    `<text x="${x}" y="126" font-family="${SANS}" font-size="21" font-weight="700" letter-spacing="-.3" fill="${t.text}">${esc(
-      value,
-    )}</text>${mono(label, x, 142, 9.5, `fill="${t.muted}"`, 0.08)}`;
-
-  // A fixed record figure from data/content.json, not a live reading.
+  // A fixed record figure from data/content.json, not a live reading. It is the
+  // game server's capacity, so the wording says "server" outright.
   const pk = o.peakPlayers;
   const players = pk
     ? `<circle class="pulse" cx="${RX + 5}" cy="175.5" r="4" fill="none" stroke="${t.warm}" stroke-width="1.2"/><circle cx="${
         RX + 5
       }" cy="175.5" r="4" fill="${t.warm}"/><text x="${RX + 19}" y="180" font-family="${SANS}" font-size="13.5" fill="${t.text2}"><tspan font-weight="700" fill="${
         t.text
-      }">${pk.online} / ${pk.slots}</tspan> players online at peak</text>`
+      }">${pk.online} / ${pk.slots}</tspan> players · game server full</text>`
     : '';
 
   const body = `${wideLeft(t, o, site + live.svg)}
 ${bigStat(t, compact(tr.visitors, false), 'UNIQUE VISITORS · 30 DAYS')}
-${small(compact(tr.requests, false), 'REQUESTS', RX)}${small(tr.served, 'DATA SERVED', RX + 128)}
+${smallStat(t, compact(tr.requests, false), 'REQUESTS', RX)}${smallStat(t, tr.served, 'DATA SERVED', RX + 128)}
 <path d="M${RX} 157H${REND}" stroke="${t.border}"/>
 ${players}
 ${mono(`CLOUDFLARE · ${tr.period}`, RX, 208, 9, `fill="${t.muted}"`, 0.06)}`;
@@ -190,7 +203,7 @@ ${mono(`CLOUDFLARE · ${tr.period}`, RX, 208, 9, `fill="${t.muted}"`, 0.06)}`;
     `${o.title} (${o.site}): ${o.description} ${compact(tr.visitors, false)} unique visitors and ${compact(
       tr.requests,
       false,
-    )} requests in 30 days.${pk ? ` Peak of ${pk.online} of ${pk.slots} players online.` : ''}`,
+    )} requests in 30 days.${pk ? ` Game server full at peak, ${pk.online} of ${pk.slots} players.` : ''}`,
     { body, phase: 3.3 },
   );
 }
