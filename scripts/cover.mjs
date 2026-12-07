@@ -31,7 +31,7 @@ const LIMIT = CX - R - 15 - 10 - X0; // width left for text before the compass l
 const COPY = {
   tagline: 'I build desktop game tools, iOS apps & web products.',
   taglineVi: 'Mình làm tool cho game, app iOS và sản phẩm web.',
-  links: 'github.com/toantranct  ·  datviet.app',
+  links: 'github.com/toantranct',
 };
 
 const polar = (deg, r) => {
